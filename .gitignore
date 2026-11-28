@@ -1,0 +1,19 @@
+# Dependencies
+bower_components/
+node_modules/
+jspm_packages/
+web_modules/
+
+# Build and generated files
+.lock-wscript
+build/Release
+*.tsbuildinfo
+.npm
+dist/
+coverage/
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
