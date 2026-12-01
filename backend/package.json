@@ -1,0 +1,32 @@
+{
+  "name": "helpdesk-ticket-system",
+  "version": "1.0.0",
+  "description": "full helpdesk ticket system",
+  "keywords": [
+    "helpdesk",
+    "tickets"
+  ],
+  "homepage": "https://github.com/cbutlerlc/ProjectEFW#readme",
+  "bugs": {
+    "url": "https://github.com/cbutlerlc/ProjectEFW/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cbutlerlc/ProjectEFW.git"
+  },
+  "license": "ISC",
+  "author": "Conor Butler - K00337936",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon src/index.js"
+},
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
