@@ -14,18 +14,18 @@ app.use(express.json());
 app.use(express.static(frontendPath));
 
 // Router imports
-//import userRoutes from './routes/user.route.js';
-//import ticketRoutes from './routes/ticket.route.js';
-//import categoryRoutes from './routes/category.route.js';
+import userRoutes from './routes/user.route.js';
+import ticketRoutes from './routes/ticket.route.js';
+import categoryRoutes from './routes/category.route.js';
 
 // User registration and login routes
-//app.use('/api/v1/users', userRoutes);
+app.use('/api/v1/users', userRoutes);
 
 // Helpdesk ticket routes
-//app.use('/api/v1/tickets', ticketRoutes);
+app.use('/api/v1/tickets', ticketRoutes);
 
 // Ticket category routes
-//app.use('/api/v1/categories', categoryRoutes);
+app.use('/api/v1/categories', categoryRoutes);
 
 app.get('/hello', (req, res) => {
     res.send(`<h1>Hello Conor!</h1>`);

@@ -1,12 +1,14 @@
-import { Router } from "express";
-import { registerUser, loginUser, logoutUser}
+import {Router} from "express";
+
+import {loginUser, registerUser, logoutUser}
 from "../controllers/user.controller.js";
 
 const router = Router();
 
-// routes for registering, logging in and logging out
-router.post("/register", registerUser);
-router.post("/login", loginUser);
-router.post("/logout", logoutUser);
+router.route("/register").post(registerUser);
+router.route("/login").post(loginUser);
+router.route("/logout").post(logoutUser);
+
+
 
 export default router;
