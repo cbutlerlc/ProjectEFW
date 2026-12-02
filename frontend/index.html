@@ -1,0 +1,103 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1"> 
+    <title>Helpdesk Ticket System</title> 
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body> 
+    <h1>Helpdesk Ticket System</h1> 
+
+    <section aria-labelledby="login-heading">
+        <h2 id="login-heading">Login</h2>
+
+        <form id="loginForm">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" required>
+
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" required>
+
+            <button type="submit">Login</button>
+            <button type="button" id="logoutButton">Logout</button>
+        </form>
+
+        <p id="loginMessage" role="status"></p>
+    </section>
+
+    <section aria-labelledby="register-heading">
+        <h2 id="register-heading">Register</h2>
+
+        <form id="registerForm">
+            <label for="registerUsername">Username</label>
+            <input id="registerUsername" type="text" required>
+
+            <label for="registerEmail">Email</label>
+            <input id="registerEmail" type="email" required>
+
+            <label for="registerPassword">Password</label>
+            <input id="registerPassword" type="password" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p id="registerMessage" role="status"></p>
+    </section>
+
+    <h2>Create a Ticket</h2>
+
+    <form id="ticketForm">
+
+        <label for="title">Ticket title:</label>
+        <input type="text" id="title" required>
+
+        <br><br>
+
+        <label for="description">Description:</label>
+        <input type="text" id="description" required>
+
+        <br><br>
+
+        <label for="category">Category:</label>
+        <select id="category" required>
+            <option value="">Select a category</option>
+        </select>
+
+        <br><br>
+
+        <label for="priority">Priority:</label>
+        <select id="priority" required>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+        </select>
+
+        <br><br>
+
+        <label for="status">Status:</label>
+        <select id="status" required>
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Closed">Closed</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Create Ticket</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <h2>My Tickets</h2>
+    <button id="loadTickets">Display Tickets</button> 
+    <div id="tickets" aria-live="polite"></div>
+
+    <script src="app.js" defer></script>
+</body>
+
+</html>
