@@ -1,9 +1,10 @@
-// JWT received after successful login
+//JWT received after successful login
 let token = null;
+
 document.getElementById("tickets").replaceChildren();
 
-document
-  .getElementById("loginForm")
+document.getElementById("loginForm")
+  //runs when login form submits
   .addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -14,21 +15,26 @@ document
     token = null;
 
     try {
+      //sends login details to the backend
       const response = await fetch("/api/v1/users/login", {
         method: "POST",
         headers: {
+          //tells the server that JSON data is being sent
           "Content-Type": "application/json",
         },
+        //converts the login details into JSON
         body: JSON.stringify({ email, password }),
       });
 
       const data = await response.json();
 
+      //if login fails or no token was return is checked
       if (!response.ok || !data.token) {
         message.textContent = data.message || "Login failed";
         return;
       }
 
+      //stores the JWT for protected requests
       token = data.token;
       message.textContent = "Logged in successfully";
     } catch (error) {
@@ -38,12 +44,16 @@ document
 
 //logout
 document.getElementById("logoutButton").addEventListener("click", () => {
+  //clears the stored token
   token = null;
+  //removes displayed tickets
   document.getElementById("tickets").replaceChildren();
   document.getElementById("loginForm").reset();
-  document.getElementById("loginMessage").textContent = "Logged out successfully";
+  document.getElementById("loginMessage").textContent =
+    "Logged out successfully";
 });
 
+//loads tickets when button is pressed
 const button = document.getElementById("loadTickets");
 const container = document.getElementById("tickets");
 
@@ -53,6 +63,7 @@ async function loadTickets() {
   try {
     const response = await fetch("/api/v1/tickets/getTickets", {
       headers: {
+        //sends the JWT for auth
         Authorization: `Bearer ${token}`,
       },
     });
@@ -65,17 +76,18 @@ async function loadTickets() {
     }
     tickets.forEach((ticket) => {
       const item = document.createElement("p");
-      // get the category name of the ticket
+      //get the category name of the ticket
+
       const category = ticket.category?.name ?? "Unknown category";
       item.textContent = `${ticket.title} - ${ticket.description} - Category: ${category} - Priority: ${ticket.priority} - Status: ${ticket.status}`;
 
-      // add the delete button
       const deleteButton = document.createElement("button");
       deleteButton.textContent = "Delete";
-      // Add the click event
+
       deleteButton.addEventListener("click", async () => {
         console.log("Delete clicked:", ticket._id);
 
+        // sends a DELETE ticket using id with fetch()
         const response = await fetch(`/api/v1/tickets/delete/${ticket._id}`, {
           method: "DELETE",
           headers: {
@@ -89,33 +101,32 @@ async function loadTickets() {
           alert("Delete failed");
         }
       });
-      //add edit button
+
       const editButton = document.createElement("button");
       editButton.textContent = "Edit";
-      //add the click event for edit button
+
       editButton.addEventListener("click", async () => {
         console.log("Edit clicked:", ticket._id);
 
-        //add updated data to description - need to prompt the user
-
+        //prompt the user to add updated data to description
         const newDescription = prompt(
           "Enter the new description:",
           ticket.description,
         );
 
+        //stops the update if cancelled or left empty
         if (newDescription === null || !newDescription.trim()) {
           return;
         }
 
-        const newStatus = prompt(
-          "Enter the new status:",
-          ticket.status,
-        );
+        //asks user for updated status
+        const newStatus = prompt("Enter the new status:", ticket.status);
 
         if (newStatus === null || !newStatus.trim()) {
           return;
         }
 
+        //sends a PATCH request to update the ticket
         const response = await fetch(`/api/v1/tickets/update/${ticket._id}`, {
           method: "PATCH",
           headers: {
@@ -134,10 +145,12 @@ async function loadTickets() {
           alert("Edit failed");
         }
       });
+      //adds the button to the ticket
       item.appendChild(editButton);
 
       item.appendChild(deleteButton);
 
+      //adds the ticket to the page
       container.appendChild(item);
     });
   } catch (error) {
@@ -147,33 +160,32 @@ async function loadTickets() {
 }
 
 //categories
-
 async function loadCategoryOptions() {
   try {
-    // Retrieve all categories from the Express API
+    //retrieve all categories from the express API
     const response = await fetch("/api/v1/categories/getCategories");
 
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
 
-    // Convert the JSON response into a JavaScript array
+    //convert the JSON response into a JavaScript array
     const categories = await response.json();
 
-    // Find the dropdown in the HTML form
+    //find the dropdown in the HTML form
     const select = document.getElementById("category");
 
-    // Add each category to the dropdown
+    //add each category to the dropdown
     categories.forEach((category) => {
       const option = document.createElement("option");
 
-      // Store the category MongoDB ID
+      //store the category MongoDB ID
       option.value = category._id;
 
-      // Display the category name
+      //display the category name
       option.textContent = category.name;
 
-      // Add the option to the dropdown
+      //add the option to the dropdown
       select.appendChild(option);
     });
   } catch (error) {
@@ -181,24 +193,24 @@ async function loadCategoryOptions() {
   }
 }
 
-// Run the function when the page loads
+//run the function when the page loads
 loadCategoryOptions();
 //form
 const form = document.querySelector("#ticketForm");
 const message = document.querySelector("#message");
 
 form.addEventListener("submit", async (event) => {
-  // Prevent the page from reloading
+  //prevent the page from reloading
   event.preventDefault();
 
-  // Get the values entered into the form
+  //get the values entered into the form
   const title = document.querySelector("#title").value;
   const description = document.querySelector("#description").value;
   const category = document.querySelector("#category").value;
   const priority = document.querySelector("#priority").value;
   const status = document.querySelector("#status").value;
 
-  // Create a JavaScript object containing the form data
+  //create a JavaScript object containing the form data
   const ticket = {
     title: title,
     description: description,
@@ -208,7 +220,7 @@ form.addEventListener("submit", async (event) => {
   };
 
   try {
-    // Send the data to the Express API
+    //send the data to the Express API
     const response = await fetch("/api/v1/tickets/create", {
       method: "POST",
       headers: {
@@ -218,18 +230,18 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify(ticket),
     });
 
-    // Check if the request was successful
+    //check if the request was successful
     if (!response.ok) {
       throw new Error("Failed to create ticket");
     }
 
-    // Read the response from the server
+    //read the response from the server
     const result = await response.json();
 
-    // Display success message
+    //display success message
     message.textContent = "Ticket created successfully!";
 
-    // Clear the form
+    //clear the form
     form.reset();
   } catch (error) {
     message.textContent = error.message;
@@ -237,7 +249,6 @@ form.addEventListener("submit", async (event) => {
 });
 
 //register
-
 document
   .getElementById("registerForm")
   .addEventListener("submit", async (event) => {

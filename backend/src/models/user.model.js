@@ -1,9 +1,9 @@
 import mongoose, { Schema } from "mongoose";
 
-// schema for the user
+//the schema for the user
 const userSchema = new Schema(
     {
-        // each user needs a unique username
+        //each user needs a unique username
         username: {
             type: String,
             required: true,
@@ -14,7 +14,7 @@ const userSchema = new Schema(
             maxLength: 30
         },
 
-        // increased max length to fit the bcrypt password
+        //increased max length to fit the bcrypt password
         password: {
             type: String,
             required: true,
@@ -22,7 +22,7 @@ const userSchema = new Schema(
             maxLength: 100
         },
 
-        // prevents users registering with the same email
+        //prevents users registering with the same email
         email: {
             type: String,
             required: true,
@@ -33,10 +33,10 @@ const userSchema = new Schema(
     },
 
     {
-        // keeps track of when a user was created or updated
+        //keeps track of when a user was created or updated
         timestamps: true 
     }
 );
 
-// export user model so we can use it in other files
+//export user model so it can be used in other files
 export const User = mongoose.model("User", userSchema);
